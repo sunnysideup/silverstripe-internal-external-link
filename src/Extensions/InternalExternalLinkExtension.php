@@ -18,7 +18,7 @@ use SilverStripe\View\Requirements;
 
 class InternalExternalLinkExtension extends Extension
 {
-    public static $casting = [
+    private static $casting = [
         'MyLink' => 'Varchar',
     ];
 
