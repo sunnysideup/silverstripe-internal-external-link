@@ -11,13 +11,14 @@ use SilverStripe\Forms\OptionsetField;
 use SilverStripe\Forms\Tab;
 use SilverStripe\Forms\TextField;
 use SilverStripe\Forms\TreeDropdownField;
-use SilverStripe\ORM\DataExtension;
+
+use SilverStripe\Core\Extension;
 use SilverStripe\ORM\FieldType\DBField;
 use SilverStripe\View\Requirements;
 
-class InternalExternalLinkExtension extends DataExtension
+class InternalExternalLinkExtension extends Extension
 {
-    public static $casting = [
+    private static $casting = [
         'MyLink' => 'Varchar',
     ];
 

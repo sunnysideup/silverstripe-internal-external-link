@@ -14,7 +14,9 @@
     "links"
   ],
   "require": {
-    "silverstripe/framework": "^4.0 || ^5.0"
+    "silverstripe/framework": "^6.0",
+    "silverstripe/cms": "^6.0",
+    "silverstripe/asset-admin": "^3.0"
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
@@ -31,5 +33,5 @@
       "Sunnysideup\\InternalExternalLink\\": "src/"
     }
   },
-  "suggested": {}
+  "suggested": []
 }
