@@ -75,7 +75,12 @@ class InternalExternalLinkExtension extends Extension
             }
         } elseif ($this->getOwner()->{$externalLinkFieldName}) {
             if ('External' === $this->getOwner()->{$linkTypeFieldName}) {
-                return DBField::create_field('Varchar', $this->getOwner()->{$externalLinkFieldName})->url();
+                $url = DBField::create_field('Varchar', $this->getOwner()->{$externalLinkFieldName})->url();
+                if (! preg_match('#^https?://#i', $url)) {
+                    return null;
+                }
+
+                return $url;
             }
 
             if ('Email' === $this->getOwner()->{$linkTypeFieldName}) {
