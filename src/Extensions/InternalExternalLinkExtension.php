@@ -2,13 +2,14 @@
 
 namespace Sunnysideup\InternalExternalLink\Extensions;
 
+use Sunnysideup\EmailAddressDatabaseField\Model\Fieldtypes\EmailAddress;
+use Sunnysideup\PhoneField\Model\Fieldtypes\PhoneField;
 use Page;
 use SilverStripe\AssetAdmin\Forms\UploadField;
 use SilverStripe\Assets\File;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\HeaderField;
 use SilverStripe\Forms\OptionsetField;
-use SilverStripe\Forms\Tab;
 use SilverStripe\Forms\TextField;
 use SilverStripe\Forms\TreeDropdownField;
 
@@ -43,7 +44,7 @@ class InternalExternalLinkExtension extends Extension
      */
     public function MyLink($fieldNameAppendix = ''): ?string
     {
-        return $this->owner->getMyLink($fieldNameAppendix);
+        return $this->getOwner()->getMyLink($fieldNameAppendix);
     }
 
     /**
@@ -62,34 +63,34 @@ class InternalExternalLinkExtension extends Extension
         $downloadLinkFieldName = $downloadLinkMethodName . 'ID';
 
         $externalLinkFieldName = 'ExternalLink' . $fieldNameAppendix;
-        if ('Internal' === $this->owner->{$linkTypeFieldName} && $this->owner->{$internalLinkFieldName}) {
-            $obj = $this->owner->{$InternalLinkMethodName}();
+        if ('Internal' === $this->getOwner()->{$linkTypeFieldName} && $this->getOwner()->{$internalLinkFieldName}) {
+            $obj = $this->getOwner()->{$InternalLinkMethodName}();
             if ($obj) {
                 return $obj->Link();
             }
-        } elseif ('DownloadFile' === $this->owner->{$linkTypeFieldName} && $this->owner->{$downloadLinkFieldName}) {
-            $obj = $this->owner->{$downloadLinkMethodName}();
+        } elseif ('DownloadFile' === $this->getOwner()->{$linkTypeFieldName} && $this->getOwner()->{$downloadLinkFieldName}) {
+            $obj = $this->getOwner()->{$downloadLinkMethodName}();
             if ($obj) {
                 return $obj->Link();
             }
-        } elseif ($this->owner->{$externalLinkFieldName}) {
-            if ('External' === $this->owner->{$linkTypeFieldName}) {
-                return DBField::create_field('Varchar', $this->owner->{$externalLinkFieldName})->url();
+        } elseif ($this->getOwner()->{$externalLinkFieldName}) {
+            if ('External' === $this->getOwner()->{$linkTypeFieldName}) {
+                return DBField::create_field('Varchar', $this->getOwner()->{$externalLinkFieldName})->url();
             }
 
-            if ('Email' === $this->owner->{$linkTypeFieldName}) {
-                $val = $this->owner->{$externalLinkFieldName};
-                if (class_exists(\Sunnysideup\EmailAddressDatabaseField\Model\Fieldtypes\EmailAddress::class)) {
+            if ('Email' === $this->getOwner()->{$linkTypeFieldName}) {
+                $val = $this->getOwner()->{$externalLinkFieldName};
+                if (class_exists(EmailAddress::class)) {
                     $val = DBField::create_field('EmailAddress', $val)->HiddenEmailAddress()->RAW();
                 }
 
                 return 'mailto:' . $val;
             }
 
-            if ('Phone' === $this->owner->{$linkTypeFieldName}) {
-                $val = $this->owner->{$externalLinkFieldName};
-                if (class_exists(\Sunnysideup\PhoneField\Model\Fieldtypes\PhoneField::class)) {
-                    $val = DBField::create_field('PhoneField', $this->owner->{$externalLinkFieldName})->IntlFormat()->Raw();
+            if ('Phone' === $this->getOwner()->{$linkTypeFieldName}) {
+                $val = $this->getOwner()->{$externalLinkFieldName};
+                if (class_exists(PhoneField::class)) {
+                    $val = DBField::create_field('PhoneField', $this->getOwner()->{$externalLinkFieldName})->IntlFormat()->Raw();
                 }
 
                 return 'callto:' . $val;
@@ -103,10 +104,10 @@ class InternalExternalLinkExtension extends Extension
     {
         $fieldNameAppendici = $this->getFieldNameAppendici();
         foreach ($fieldNameAppendici as $appendix) {
-            $linkTypeClass = 'LinkType' . $appendix . '_' . rand(0, 999999);
-            $internalClass = 'InternalLink' . $appendix . 'ID_' . rand(0, 999999);
-            $externalClass = 'ExternalLink' . $appendix . '_' . rand(0, 999999);
-            $downloadFileClass = 'DownloadFile' . $appendix . '_' . rand(0, 999999);
+            $linkTypeClass = 'LinkType' . $appendix . '_' . random_int(0, 999999);
+            $internalClass = 'InternalLink' . $appendix . 'ID_' . random_int(0, 999999);
+            $externalClass = 'ExternalLink' . $appendix . '_' . random_int(0, 999999);
+            $downloadFileClass = 'DownloadFile' . $appendix . '_' . random_int(0, 999999);
 
             $js = <<<js
                 var el = this;
@@ -165,7 +166,7 @@ js;
                     OptionsetField::create(
                         'LinkType' . $appendix,
                         'Link Type ' . $appendix,
-                        $this->owner->dbObject('LinkType')->enumValues()
+                        $this->getOwner()->dbObject('LinkType')->enumValues()
                     )
                         ->setAttribute('onchange', $js)
                         ->setAttribute('onclick', $js)
@@ -205,8 +206,8 @@ js;
 
     protected function getFieldNameAppendici(): array
     {
-        if ($this->owner->hasMethod('getFieldNameAppendiciMore')) {
-            return $this->owner->getFieldNameAppendiciMore();
+        if ($this->getOwner()->hasMethod('getFieldNameAppendiciMore')) {
+            return $this->getOwner()->getFieldNameAppendiciMore();
         }
 
         // we need an empty string here ...
