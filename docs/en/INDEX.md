@@ -10,3 +10,8 @@ myClass extends DataObject
     ];
 }
 ```
+
+## Outstanding issues (Silverstripe 6 review)
+
+- `src/Extensions/InternalExternalLinkExtension.php`: CMS toggle JavaScript uses inline jQuery via `Requirements::customScript` and was not verified against the CMS 6 admin UI (minor).
+- `src/Extensions/InternalExternalLinkExtension.php`: uses optional `sunnysideup/email-address-database-field` and `sunnysideup/phone-field` (guarded by `class_exists`); not in `composer.json` (minor).

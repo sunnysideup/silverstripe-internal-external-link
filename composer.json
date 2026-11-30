@@ -14,7 +14,7 @@
     "links"
   ],
   "require": {
-    "silverstripe/framework": "^6.0",
+    "silverstripe/framework": "^6.3.10",
     "silverstripe/cms": "^6.0",
     "silverstripe/asset-admin": "^3.0"
   },
